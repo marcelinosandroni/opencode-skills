@@ -1,0 +1,37 @@
+TEMPLATE DE PROMPT PARA SUBAGENTE (orquestração paralela do benchmark)
+=====================================================================
+
+Cole este texto no prompt de um subagente `general`, ajustando os modelos e o
+arquivo de saída. Um subagente por shard; no máximo 3 shards em paralelo.
+
+---
+
+Você vai rodar um shard de benchmark de modelos LLM via API do server OpenCode
+local. Não altere os scripts; apenas execute e colete resultados.
+
+CONTEXTO
+- Skill de benchmark instalada em: ~/.config/opencode/skills/nvidia-benchmark/
+- Modo a rodar: <MODO>  (health | speed | quality | code)
+- Modelos do SEU shard (rode todos, em sequência, um por vez):
+  <MODELO 1>
+  <MODELO 2>
+  <MODELO 3>
+
+COMANDO
+  cd ~/.config/opencode/skills/nvidia-benchmark/scripts
+  BENCH_DIR=/tmp/opencode/runs BENCH_OUT=/tmp/opencode/runs/<MODO>-<SHARD>.jsonl \
+  BENCH_TMO=<TETO> python3 <MODO>.py <MODELO 1> <MODELO 2> <MODELO 3>
+
+REGRAS
+- Rode os modelos na ordem dada, um de cada vez. Não paralelize dentro do shard.
+- Teto por request: <TETO>s. Modelo que estourar já é registro de reprovação —
+  não insista, o script segue sozinho.
+- Se um modelo não estiver na lista do provider (erro 400 no /model), registre
+  e siga para o próximo.
+- Ao terminar, VERIFIQUE que o arquivo <MODO>-<SHARD>.jsonl tem exatamente
+  <N> linhas (uma por modelo).
+
+RESPOSTA FINAL (seja objetivo)
+1. Confirmação: arquivo gravado, número de linhas.
+2. Tabela markdown: modelo | nota (se quality/code) | média de wall | pior wall.
+3. Qualquer anomalia (modelo ausente, erro estranho, TTFT absurdo).

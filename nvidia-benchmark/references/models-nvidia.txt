@@ -1,0 +1,16 @@
+# Snapshot da lista via GET /api/model (29/11/2026 08:25 UTC).
+# Os scripts descobrem a lista atual via API (provider rotaciona); este arquivo
+# é apenas fallback. Gerado com: health.py --list
+nvidia/moonshotai/kimi-k3.1-pro
+nvidia/minimaxai/minimax-m3.1-flash
+nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b
+nvidia/mistralai/mistral-large-4-1t-a52b
+nvidia/stepfun-ai/step-5-preview
+nvidia/z-ai/glm-5.3-flash
+nvidia/nvidia/nemotron-3.5-lightning-30b-a3b
+nvidia/poolside/laguna-xs-2.1
+nvidia/nvidia/nemotron-3-ultra-550b-a55b
+nvidia/nvidia/nemotron-3.5-content-safety
+nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3
+nvidia/google/google-paligemma
