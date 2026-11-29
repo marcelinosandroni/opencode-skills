@@ -6,14 +6,14 @@ classificador semântico só entra quando o volume justificar.
 
 | Classe de tarefa | Exemplos | Primário | Fallback / escalação | Regra de ouro |
 |---|---|---|---|---|
-| Código novo (função/módulo) | implementar, testes, script| lightning-30b | super-vl → step-5/ultra se verificador reprovar | cascata: rápido primeiro, escalar por validação |
+| Código novo (função/módulo) | implementar, testes, script| lightning-30b | super-vl → step-5/mistral na escalada (**ultra-550b é 1/5 em código — não escalar pra ele**) | cascata: rápido primeiro, escalar por validação |
 | Bugfix / depuração |corrigir, investigar erro| step-5 ou ultra-550b | — | raciocínio depende de contexto; **um** loop, sem fan-out |
 | Revisão/auditoria paralela |módulos independentes| fan-out: lightning + laguna em shards disjuntos | verificação consolidada por step-5 | partição por arquivo; um sintetizador |
 | Pesquisa/leitura (read-heavy) |varrer repo, docs, logs| explore (subagente) + laguna para resumes| — | isola o contexto pesado do orquestrador |
 | Varredura de benchmark |testar modelos| 3 shards paralelos no máximo| re-teste sequencial p/ veredito | medição ≠ produção: contenção distorce |
 | Health/trivial |"ainda de pé?", classificar| laguna / lightning | qualquer modelo vivo | TTFT < 1s; não gaste forte nesta classe |
 | Geração longa verbosa |docs, explicações longas| minimax-flash | step-5 (se TTFT do minimax estourar)| minimax: 152 tok/s mas TTFT 15s sob carga |
-| Raciocínio multi-etapa |análise, trade-offs| ultra-550b ≈ step-5 | mistral-1t | qualidade primeiro; latência secundária |
+| Raciocínio multi-etapa (sem código) |análise, trade-offs| ultra-550b ≈ step-5 | mistral-1t | qualidade primeiro; latência secundária |
 | Batch sem pressa |jobs noturnos, sweep total| kimi, glm | — | TTFT 64-140s; aceitável só sem ninguém esperando |
 | Moderação de conteúdo |classificar segurança| content-safety, safety-guard | — | nicho; fora do domínio texto/código |
 | Visão / multimodal |imagem + texto| super-vl (VL) | — | capability gate: imagem NUNCA em modelo text-only |
