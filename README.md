@@ -40,3 +40,13 @@ ou aponte no `opencode.json`:
 
 Os dados de referência (notas de API, baselines medidos) ficam em
 `references/` de cada skill e são atualizados pelas rodadas de benchmark.
+
+### sdd-ai-stack
+Base de todo projeto novo do usuário: o kit `create-sdd-ai-stack`
+(`github.com/marcelinosandroni/sdd-ai-stack`) — regras SDD para agentes +
+templates Next 16 / Vite + design system Matrix (carbon/phosphor), tudo em
+inglês por lei do próprio kit.
+
+- `SKILL.md` — fluxo de criação, gates, regras always-on, pitfalls
+- `references/kit-repo.md` — mapa do repo do kit, gates, estado verificado
+- `references/matrix-design.md` — como deixar o projeto com a cara do portfólio
