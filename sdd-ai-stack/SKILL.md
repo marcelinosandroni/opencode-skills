@@ -113,6 +113,12 @@ template and walks the cycle — that, not reading diffs, is the proof; the
 kit stands at 0.8.0 with all gates green and the repo at phase 14). Repo map
 and current gaps: references/kit-repo.md.
 
+Cutting a release is its own procedure — merge via PR (protected main blocks
+a direct push), tag the merge commit, expect the first Release run to fail
+its "CI not concluded" guard and re-dispatch it, then verify npm AND GitHub
+Packages past the CDN lag before believing a "still 0.7.2". Full steps:
+`references/kit-repo.md` §Cutting a release.
+
 ## Support files
 
 - `references/kit-repo.md` — map of the kit repo: dirs, gates, templates, how to
